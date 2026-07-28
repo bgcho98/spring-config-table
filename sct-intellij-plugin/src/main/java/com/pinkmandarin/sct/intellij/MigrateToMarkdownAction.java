@@ -26,7 +26,6 @@ public class MigrateToMarkdownAction extends AnAction {
 
     private static final Logger LOG = Logger.getInstance(MigrateToMarkdownAction.class);
 
-    @SuppressWarnings("deprecation") // FileSaverDescriptor constructor deprecated in 2026.1, no replacement in 2024.3
     @Override
     public void actionPerformed(@NotNull AnActionEvent e) {
         var project = e.getProject();
@@ -37,8 +36,9 @@ public class MigrateToMarkdownAction extends AnAction {
                 .toList();
         if (yamlFiles.isEmpty()) return;
 
+        // The single-extension constructor replaced the deprecated vararg one in 2025.1 (251).
         var descriptor = new FileSaverDescriptor(
-                SctBundle.message("migrate.saveTitle"), "");
+                SctBundle.message("migrate.saveTitle"), "", "md");
         var wrapper = FileChooserFactory.getInstance().createSaveFileDialog(descriptor, project);
         var baseDir = ProjectUtil.guessProjectDir(project);
         var result = wrapper.save(baseDir, "master-config.md");

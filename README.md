@@ -81,8 +81,9 @@ Configure lifecycle order, region order, master file path, and output directory 
 
 ### Requirements
 
-- Java 21+
+- Java 21+ (Maven modules) / JDK 25 (IntelliJ plugin — required to compile against the 2026.2 platform)
 - Maven 3.9+
+- IntelliJ IDEA 2025.1 or newer (plugin runtime)
 
 ### Build
 
@@ -96,7 +97,7 @@ cd sct-intellij-plugin
 ```
 
 Build output:
-- IntelliJ plugin ZIP: `sct-intellij-plugin/build/distributions/sct-intellij-plugin-1.1.0.zip`
+- IntelliJ plugin ZIP: `sct-intellij-plugin/build/distributions/sct-intellij-plugin-1.3.0.zip`
 
 ### Maven Plugin
 
